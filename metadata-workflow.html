@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>元数据整理流程：档号、题名与标识 - 档案管理知识库</title>
+  <meta name="description" content="梳理电子文件级与卷内级元数据的整理流程，包括档号匹配、题名规范与UUID标识生成，适用于档案数字化项目。">
+  <link rel="canonical" href="https://hjj345456.github.io/metadata-workflow.html">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "元数据整理流程：档号、题名与标识",
+    "url": "https://hjj345456.github.io/metadata-workflow.html",
+    "datePublished": "2026-12-04"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="site-brand"><a href="index.html">档案管理知识库</a></div>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于本站</a>
+        <a href="archive-basics.html">档案基础</a>
+        <a href="metadata-workflow.html">元数据流程</a>
+        <a href="practice.html">SEO练习记录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <div class="crumb"><a href="index.html">首页</a> / <a href="metadata-workflow.html">元数据流程</a></div>
+      <h1>元数据整理流程：档号、题名与标识</h1>
+      <p class="article-meta">元数据 · 发布于 2026-12-04</p>
+
+      <p>档案进入系统之前，最关键的一步是把纸质台帐上的信息整理成规范的元数据。这个过程通常包括三个动作：档号匹配、题名规范、标识生成。</p>
+
+      <h2>一、明确数据层级</h2>
+      <p>常见的电子档案元数据分为案卷级、卷内级和电子文件级。不同层级对应不同的字段和粒度，先分清层级，再动手补录，避免把文件级信息写到卷内级。</p>
+
+      <h2>二、按档号匹配</h2>
+      <p>档号是贯穿各层级表的主键。以档号为依据，把电子文件、卷内目录和案卷信息对应起来，是补录字段的前提。匹配时建议先做精确匹配，再处理例外情况。</p>
+
+      <h2>三、题名规范</h2>
+      <ul>
+        <li>题名应反映文件的主要内容，避免“扫描件”“新建文件夹”等无意义表述</li>
+        <li>同一批文件的命名风格保持一致</li>
+        <li>关键信息（责任者、时间、事项）尽量齐全</li>
+      </ul>
+
+      <h2>四、生成标识</h2>
+      <p>系统导入时通常需要唯一标识（UUID）和父标识，用来建立层级关系。标识一旦生成应保持稳定，不要随意变更，否则会破坏已有的关联。</p>
+
+      <h2>五、质量检查</h2>
+      <ol>
+        <li>档号是否唯一、连续</li>
+        <li>题名是否为空或过长</li>
+        <li>父子标识是否对应正确</li>
+        <li>导入格式是否符合系统要求</li>
+      </ol>
+
+      <div class="note">前提知识：<a href="archive-basics.html">档案管理基础：从分类到归档</a>介绍了档号的来源，建议先读那一篇。</div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>档案管理知识库 · SEO 测试站</p>
+      <p><a href="../sitemap.xml">站点地图</a> · <a href="../robots.txt">robots.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO 练习记录 - 档案管理知识库</title>
+  <meta name="description" content="练习为网页写标题和描述，记录保存在本机浏览器，适合 SEO 初学者反复练习。">
+  <link rel="canonical" href="https://hjj345456.github.io/practice.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="site-brand"><a href="index.html">档案管理知识库</a></div>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于本站</a>
+        <a href="archive-basics.html">档案基础</a>
+        <a href="metadata-workflow.html">元数据流程</a>
+        <a href="practice.html">SEO练习记录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <div class="crumb"><a href="index.html">首页</a> / SEO 练习记录</div>
+      <h1>SEO 练习记录</h1>
+      <p class="article-meta">本机保存 · 不上传服务器</p>
+
+      <p>在这里练习写一个页面的标题和描述。提交后会保存在<strong>你当前这台电脑的浏览器里</strong>，随时可以回来查看，适合反复练习。</p>
+
+      <h2>提交一条练习</h2>
+      <form id="practiceForm" class="cloud-form">
+        <label>页面地址
+          <input type="text" id="page_url" name="page_url" placeholder="https://hjj345456.github.io/practise-page" required>
+        </label>
+        <label>标题（title）
+          <input type="text" id="title" name="title" placeholder="档案管理知识库 - 电子档案管理系统实践" required maxlength="200">
+        </label>
+        <label>描述（meta description）
+          <textarea id="description" name="description" rows="2" placeholder="用一句话概括页面内容" maxlength="500"></textarea>
+        </label>
+        <label>关键词（keywords）
+          <input type="text" id="keywords" name="keywords" placeholder="档案管理,电子档案,数字化">
+        </label>
+        <button type="submit" class="btn" id="submitBtn">保存这条练习</button>
+      </form>
+      <p id="formMsg" class="form-msg" role="status"></p>
+
+      <h2>我的练习记录 <span id="recordCount" class="meta"></span></h2>
+      <div id="recordList" class="record-list">
+        <p class="meta">加载中…</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>档案管理知识库 · SEO 测试站</p>
+      <p><a href="sitemap.xml">站点地图</a> · <a href="robots.txt">robots.txt</a></p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict'
+    var KEY = 'seo_practice_records'
+    var form = document.getElementById('practiceForm')
+    var msgEl = document.getElementById('formMsg')
+    var listEl = document.getElementById('recordList')
+    var countEl = document.getElementById('recordCount')
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      })
+    }
+
+    function readAll() {
+      try {
+        var raw = localStorage.getItem(KEY)
+        var rows = raw ? JSON.parse(raw) : []
+        return Array.isArray(rows) ? rows : []
+      } catch (e) {
+        return []
+      }
+    }
+
+    function writeAll(rows) {
+      localStorage.setItem(KEY, JSON.stringify(rows))
+    }
+
+    function render() {
+      var rows = readAll()
+      if (!rows.length) {
+        listEl.innerHTML = '<p class="meta">还没有记录，提交第一条练习吧。</p>'
+        countEl.textContent = ''
+        return
+      }
+      countEl.textContent = '（共 ' + rows.length + ' 条）'
+      var html = ''
+      rows.forEach(function (r) {
+        html += '<div class="record-item">'
+        html += '<div class="meta">' + escapeHtml(r.created_at || '') + '</div>'
+        html += '<h3>' + escapeHtml(r.title || '') + '</h3>'
+        html += '<p>' + escapeHtml(r.description || '') + '</p>'
+        html += '<div class="meta">地址：' + escapeHtml(r.page_url || '') + '</div>'
+        if (r.keywords) html += '<div class="meta">关键词：' + escapeHtml(r.keywords || '') + '</div>'
+        html += '</div>'
+      })
+      listEl.innerHTML = html
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault()
+      var payload = {
+        page_url: document.getElementById('page_url').value.trim(),
+        title: document.getElementById('title').value.trim(),
+        description: document.getElementById('description').value.trim(),
+        keywords: document.getElementById('keywords').value.trim(),
+        created_at: new Date().toLocaleString('zh-CN')
+      }
+      var rows = readAll()
+      rows.unshift(payload)
+      writeAll(rows)
+      msgEl.textContent = '已保存到本机浏览器。'
+      form.reset()
+      render()
+    })
+
+    render()
+  })()
+  </script>
+</body>
+</html>
