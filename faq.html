@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>档案管理常见问题解答：归档、档号、数字化一次讲清 - 档案管理知识库</title>
+  <meta name="description" content="档案管理常见问题集中解答：单套制和双套制怎么选、档号匹配不上怎么办、扫描分辨率多少合适、OCR识别率低怎么排查。附原文链接，照着做就行。">
+  <link rel="canonical" href="https://hjj345456.github.io/faq.html">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "电子档案还需要纸质归档吗？",
+        "acceptedAnswer": {"@type": "Answer", "text": "取决于单位制度。单套制可只保留电子档案，但需保证真实性、完整性和可用性；双套制要求纸质与电子同时归档并建立对应关系。"}
+      },
+      {
+        "@type": "Question",
+        "name": "单套制和双套制有什么区别，怎么选？",
+        "acceptedAnswer": {"@type": "Answer", "text": "单套制只保留电子档案，双套制纸质与电子并存。选择依据是单位制度、凭证类材料的签章要求和系统可靠性，不能一概而论。"}
+      },
+      {
+        "@type": "Question",
+        "name": "档号匹配不上的记录怎么处理？",
+        "acceptedAnswer": {"@type": "Answer", "text": "先做字符规范化再匹配，仍匹配不上的单独建异常清单，逐条核对原始台帐，不要强行套用相似档号。"}
+      },
+      {
+        "@type": "Question",
+        "name": "档案扫描分辨率多少合适？",
+        "acceptedAnswer": {"@type": "Answer", "text": "普通纸质文件用 300dpi，字迹小、褪色或照片图纸用 600dpi。分辨率过高会成倍增加文件体积，按档案类型定参数即可。"}
+      },
+      {
+        "@type": "Question",
+        "name": "OCR 识别率低是分辨率的问题吗？",
+        "acceptedAnswer": {"@type": "Answer", "text": "可能有关但不全是。原件字迹质量、页面平整度、识别引擎都会影响结果，可先提到 600dpi 做样张对比，再决定是否人工校对。"}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="site-brand"><a href="index.html">档案管理知识库</a></div>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于本站</a>
+        <a href="archive-basics.html">档案基础</a>
+        <a href="metadata-workflow.html">元数据流程</a>
+        <a href="digitization.html">数字化扫描</a>
+        <a href="faq.html">常见问题</a>
+        <a href="practice.html">SEO练习记录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <div class="crumb"><a href="index.html">首页</a> / <a href="faq.html">常见问题</a></div>
+      <h1>档案管理常见问题解答</h1>
+      <p class="article-meta">档案管理 · 发布于 2026-12-11</p>
+
+      <p>归档、档号、数字化这几个环节，档案人员最常遇到的问题集中在这里。每个回答都注明了出处，需要看完整背景可以点进原文。如果你遇到的问题这里没有，也可以按主题去对应文章里找。</p>
+
+      <h2>一、归档与保管期限</h2>
+      <h3>电子档案还需要纸质归档吗？</h3>
+      <p>取决于单位的归档制度。实行单套制的可只保留电子档案，但要保证电子文件的真实性、完整性和可用性；双套制则要求纸质与电子同时归档，并做好对应关系。详见<a href="archive-basics.html">档案管理基础：从分类到归档</a>。</p>
+      <h3>单套制和双套制有什么区别，怎么选？</h3>
+      <p>单套制只保留电子档案，双套制是纸质与电子并存。选哪种要看单位制度、凭证类材料有没有签章要求、系统能不能保证电子文件的长期可用，不能一概而论。有签章的永久凭证类材料，多数单位仍倾向保留原件。</p>
+      <h3>归档范围表多久更新一次？</h3>
+      <p>当单位职能调整、机构改革或新增业务门类时应及时修订，通常结合年度归档工作同步梳理。归档范围定得过宽会增加整理成本，过窄则会漏掉有查考价值的材料。</p>
+
+      <h2>二、档号与元数据</h2>
+      <h3>档号匹配不上的记录怎么处理？</h3>
+      <p>先做字符规范化再匹配，仍然匹配不上的单独建一份异常清单，逐条核对原始台帐，不要强行套用相似档号——错配比漏配更难发现。完整流程见<a href="metadata-workflow.html">元数据整理流程：档号、题名与标识</a>。</p>
+      <h3>标识（UUID）可以重新生成吗？</h3>
+      <p>数据导入系统并产生关联后就不应再重新生成。如需调整，必须先理清所有父子引用关系，否则会造成断链。标识一旦生成就应保持稳定，这是层级关系能否长期成立的前提。</p>
+
+      <h2>三、数字化扫描</h2>
+      <h3>档案扫描分辨率多少合适？</h3>
+      <p>普通纸质文件（打印、手写正文）用 300dpi；字迹小、褪色、复写纸材料以及照片、图纸建议 600dpi。分辨率翻倍，文件体积大约变成四倍，先扫少量样张确认清晰度再批量处理更稳妥。参数表见<a href="digitization.html">档案数字化扫描：分辨率、格式与质量检查</a>。</p>
+      <h3>扫描分辨率越高越好吗？</h3>
+      <p>不是。够用就好，过高会显著增加存储和处理成本，还可能拖慢 OCR 和在线浏览。按档案类型定参数，比全站统一设最高值更合理。</p>
+      <h3>OCR 识别率低，是分辨率的问题吗？</h3>
+      <p>可能有关，但不全是。原件字迹质量、页面平整度、识别引擎都会影响结果。可以先把分辨率提到 600dpi 做样张对比，再决定是否需要人工校对。</p>
+
+      <div class="note">本文是各篇文章问答的聚合入口。想系统了解，建议按 <a href="archive-basics.html">档案基础</a> → <a href="metadata-workflow.html">元数据流程</a> → <a href="digitization.html">数字化扫描</a> 的顺序阅读。</div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>档案管理知识库 · SEO 测试站</p>
+      <p><a href="sitemap.xml">站点地图</a> · <a href="robots.txt">robots.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>
